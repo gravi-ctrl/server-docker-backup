@@ -14,7 +14,6 @@ services:
     volumes:
       - ./config:/config
       - /data/assets/downloads:/output:rw
-      - /data/assets/downloads/watch:/output/watch:rw
     networks:
       - proxy
     restart: unless-stopped
