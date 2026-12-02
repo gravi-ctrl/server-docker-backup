@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-02 05:00 EET</span>
+      <span>Generated 2026-12-02 23:26 EET</span>
     </div>
   </div>
 
@@ -389,9 +389,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "env_vars": [],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "lscr.io/linuxserver/bazarr:1.6.2@sha256:b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013",
+        "image": "lscr.io/linuxserver/bazarr:1.6.2@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6",
         "image_pinned": true,
-        "image_tag": "b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013",
+        "image_tag": "77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -710,13 +710,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
             "comment": "",
             "default": "''",
             "is_secret": true,
-            "key": "HOMEPAGE_VAR_QBIT_USERNAME"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "HOMEPAGE_VAR_QBIT_PASS"
+            "key": "HOMEPAGE_VAR_QBIT_API"
           },
           {
             "comment": "",
@@ -861,8 +855,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "uses_env_file": false,
         "volumes": [
           "./config:/config",
-          "/data/assets/downloads:/output:rw",
-          "/data/assets/downloads/watch:/output/watch:rw"
+          "/data/assets/downloads:/output:rw"
         ]
       }
     ]
@@ -966,8 +959,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "OIDC_REDIRECT_URI",
           "PIHOLE_APP_PASS",
           "PIHOLE_PASS",
-          "QBIT_PASS",
-          "QBIT_USER",
+          "QBIT_API_KEY",
           "RADARR_API",
           "RAD_API",
           "SONARR_API",
@@ -1017,13 +1009,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
             "comment": "",
             "default": "''",
             "is_secret": true,
-            "key": "QBIT_USER"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "QBIT_PASS"
+            "key": "QBIT_API_KEY"
           },
           {
             "comment": "",
@@ -1179,9 +1165,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "explicit_container_name": true,
         "has_healthcheck": true,
-        "image": "mariadb:13.1@sha256:b7738e01f283ab4d79d96777a587bb8dc2ad057554a11231e7c8d363a5892e6d",
+        "image": "mariadb:13.1@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c",
         "image_pinned": true,
-        "image_tag": "b7738e01f283ab4d79d96777a587bb8dc2ad057554a11231e7c8d363a5892e6d",
+        "image_tag": "396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -1938,9 +1924,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "explicit_container_name": true,
         "has_healthcheck": true,
-        "image": "mariadb:13.1@sha256:b7738e01f283ab4d79d96777a587bb8dc2ad057554a11231e7c8d363a5892e6d",
+        "image": "mariadb:13.1@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c",
         "image_pinned": true,
-        "image_tag": "b7738e01f283ab4d79d96777a587bb8dc2ad057554a11231e7c8d363a5892e6d",
+        "image_tag": "396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
