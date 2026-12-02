@@ -117,8 +117,7 @@
         widget:
             type: qbittorrent
             url: http://qbittorrent:8080/
-            username: {{HOMEPAGE_VAR_QBIT_USERNAME}}
-            password: {{HOMEPAGE_VAR_QBIT_PASS}}
+            key: {{HOMEPAGE_VAR_QBIT_API}}
 
     - JDownloader 2:
         icon: jdownloader.png
