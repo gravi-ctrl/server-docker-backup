@@ -12,7 +12,7 @@ services:
       - ./config/prowlarr:/config
     networks:
       - proxy
-      - internal
+      - flaresolverr
     restart: unless-stopped
 
   radarr:
@@ -73,7 +73,7 @@ services:
       - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
       - TZ=Africa/Cairo
     networks:
-      - internal
+      - flaresolverr
     volumes:
       - ./config/flaresolver:/config
     restart: unless-stopped
@@ -81,5 +81,4 @@ services:
 networks:
   proxy:
     external: true
-  internal:
-    internal: true
+  flaresolverr:
