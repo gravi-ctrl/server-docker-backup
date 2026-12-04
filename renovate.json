@@ -72,7 +72,7 @@
       "allowedVersions": "/^[1-9]\\.\\d+\\.\\d+$/"
     },
     {
-      "description": "Hold major Postgres releases in the dashboard. Only pending approval"
+      "description": "Hold major Postgres releases in the dashboard. Only pending approval",
       "matchPackageNames": ["docker.io/library/postgres"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
