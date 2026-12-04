@@ -20,9 +20,9 @@ services:
     healthcheck:
       test: ["CMD", "/usr/bin/check-health"]
       interval: 10s
-      timeout: 3s
+      timeout: 10s
       retries: 3
-      start_period: 60s
+      start_period: 300s
 
 networks:
   proxy:
