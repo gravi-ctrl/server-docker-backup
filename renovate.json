@@ -67,10 +67,13 @@
       "automerge": false
     },
     {
-      "matchPackageNames": [
-        "lscr.io/linuxserver/qbittorrent"
-      ],
+      "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Auto-merge Docker digest and patch updates. Services that must stay manual are listed in the rule below, which overrides this one because it comes later.",
