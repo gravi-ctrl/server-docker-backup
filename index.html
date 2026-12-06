@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-06 04:22 EET</span>
+      <span>Generated 2026-12-07 00:00 EET</span>
     </div>
   </div>
 
@@ -2102,62 +2102,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   {
     "env_vars": [],
     "parse_error": null,
-    "path": "tailscale/compose.yml",
-    "services": [
-      {
-        "app_url_hint": null,
-        "cap_add": [
-          "NET_ADMIN",
-          "NET_RAW"
-        ],
-        "container_name": "tailscaled",
-        "depends_on": [],
-        "description": "",
-        "env_keys": [
-          "AUTH_KEY",
-          "TS_AUTHKEY",
-          "TS_ENABLE_HEALTH_CHECK",
-          "TS_EXTRA_ARGS",
-          "TS_LOCAL_ADDR_PORT",
-          "TS_SOCKS5_SERVER",
-          "TS_STATE_DIR"
-        ],
-        "env_vars": [
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "AUTH_KEY"
-          }
-        ],
-        "explicit_container_name": true,
-        "has_healthcheck": true,
-        "image": "tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4",
-        "image_pinned": true,
-        "image_tag": "72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4",
-        "is_host_network": true,
-        "is_privileged": false,
-        "is_special_network": true,
-        "name": "tailscale",
-        "network_mode": "host",
-        "network_type": "none",
-        "networks": [],
-        "notes": "",
-        "npm_details": [],
-        "npm_urls": [],
-        "ports": [],
-        "restart": "unless-stopped",
-        "uses_env_file": false,
-        "volumes": [
-          "./config:/var/lib/tailscale",
-          "/dev/net/tun:/dev/net/tun"
-        ]
-      }
-    ]
-  },
-  {
-    "env_vars": [],
-    "parse_error": null,
     "path": "tinyauth/compose.yml",
     "services": [
       {
@@ -2297,9 +2241,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "env_vars": [],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "tecnativa/docker-socket-proxy@sha256:be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047",
+        "image": "tecnativa/docker-socket-proxy@sha256:2f1c79c16e1fb537eefaa200fb0a849a2c0356b73222f94cde252fa9de8dcfc4",
         "image_pinned": true,
-        "image_tag": "be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047",
+        "image_tag": "2f1c79c16e1fb537eefaa200fb0a849a2c0356b73222f94cde252fa9de8dcfc4",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
