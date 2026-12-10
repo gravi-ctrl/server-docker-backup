@@ -1,0 +1,46 @@
+services:
+  yamtrack:
+    container_name: yamtrack
+    image: ghcr.io/fuzzygrim/yamtrack:0.26.3
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - TZ=Africa/Cairo
+      - SECRET=${SECRET}
+      - REDIS_URL=redis://redis:6379
+      - URLS=https://yamtrack.wonder.lan
+      - SOCIAL_PROVIDERS=allauth.socialaccount.providers.openid_connect
+      # Uncomment to implement OIDC
+      # - SOCIALACCOUNT_PROVIDERS=${YAMTRACK_OIDC}
+      - ACCOUNT_DEFAULT_HTTP_PROTOCOL=https
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      # Uncomment once you've created your account
+      # - REGISTRATION=False
+    volumes:
+      - ./db:/yamtrack/db
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    networks:
+      - proxy
+      - internal
+
+  redis:
+    container_name: yamtrack-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - ./redis_data:/data
+    networks:
+      - internal
+
+networks:
+  proxy:
+    external: true
+  internal:
+    internal: true
