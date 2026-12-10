@@ -18,7 +18,7 @@ services:
     depends_on:
       - uptime-socket-proxy
   uptime-socket-proxy:
-    image: tecnativa/docker-socket-proxy@sha256:2f1c79c16e1fb537eefaa200fb0a849a2c0356b73222f94cde252fa9de8dcfc4
+    image: tecnativa/docker-socket-proxy@sha256:fd2294f299284d272199257f0455ec0e80557c34d5cf2803ff3fc8b6562a4d99
     container_name: uptime-socket-proxy
     labels:
       - "dash.description=Docker socket proxy — restricts Kuma's socket access"
