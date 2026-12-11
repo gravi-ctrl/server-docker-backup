@@ -6,6 +6,10 @@ services:
       - "dash.description=Docker Compose stack manager UI"
       - "dash.notes=First stack to bring up on a fresh restore"
     restart: unless-stopped
+    ports:
+      # Only accessible locally; Tailscale Serve provides remote access.
+      - "192.168.1.109:5001:5001"
+      - "127.0.0.1:5001:5001"
     networks:
       - proxy
     volumes:
@@ -16,6 +20,7 @@ services:
     environment:
       # Tell Dockge where stacks are internally
       - DOCKGE_STACKS_DIR=/opt/stacks
+
 networks:
   proxy:
     external: true
