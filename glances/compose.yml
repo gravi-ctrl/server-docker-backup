@@ -11,7 +11,7 @@ services:
     environment:
       # -w : Web Server mode (Default is port 61208)
       # -t 5 : Refresh every 5 seconds (Default is 2 or 3)
-      - GLANCES_OPT=-w -t 5
+      - GLANCES_OPT=-w -t 5 -B 0.0.0.0
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
 
