@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-13 16:28 EET</span>
+      <span>Generated 2026-12-13 17:05 EET</span>
     </div>
   </div>
 
@@ -615,9 +615,12 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "app_url_hint": null,
         "cap_add": [],
         "container_name": "glances",
-        "depends_on": [],
+        "depends_on": [
+          "socket-proxy"
+        ],
         "description": "Real-time system resource monitor",
         "env_keys": [
+          "DOCKER_HOST",
           "GLANCES_OPT"
         ],
         "env_vars": [],
@@ -631,9 +634,10 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "is_special_network": false,
         "name": "glances",
         "network_mode": "",
-        "network_type": "proxy-only",
+        "network_type": "both",
         "networks": [
-          "proxy"
+          "proxy",
+          "socket"
         ],
         "notes": "",
         "npm_details": [
@@ -646,6 +650,40 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "npm_urls": [
           "https://glances.wonder.lan"
         ],
+        "ports": [],
+        "restart": "unless-stopped",
+        "uses_env_file": false,
+        "volumes": []
+      },
+      {
+        "app_url_hint": null,
+        "cap_add": [],
+        "container_name": "glances-socket-proxy",
+        "depends_on": [],
+        "description": "Filtered Docker API for Glances",
+        "env_keys": [
+          "CONTAINERS",
+          "IMAGES",
+          "POST"
+        ],
+        "env_vars": [],
+        "explicit_container_name": true,
+        "has_healthcheck": false,
+        "image": "tecnativa/docker-socket-proxy:v0.5.0",
+        "image_pinned": true,
+        "image_tag": "v0.5.0",
+        "is_host_network": false,
+        "is_privileged": false,
+        "is_special_network": false,
+        "name": "socket-proxy",
+        "network_mode": "",
+        "network_type": "internal-only",
+        "networks": [
+          "socket"
+        ],
+        "notes": "",
+        "npm_details": [],
+        "npm_urls": [],
         "ports": [],
         "restart": "unless-stopped",
         "uses_env_file": false,
