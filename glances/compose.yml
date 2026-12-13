@@ -8,13 +8,32 @@ services:
     pid: host
     networks:
       - proxy
+      - socket
+    depends_on:
+      - socket-proxy
     environment:
       # -w : Web Server mode (Default is port 61208)
       # -t 5 : Refresh every 5 seconds (Default is 2 or 3)
       - GLANCES_OPT=-w -t 5 -B 0.0.0.0
+      - DOCKER_HOST=tcp://socket-proxy:2375
+
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    container_name: glances-socket-proxy
+    labels:
+      - "dash.description=Filtered Docker API for Glances"
+    restart: unless-stopped
+    networks:
+      - socket
+    environment:
+      - CONTAINERS=1  # read container list and stats
+      - IMAGES=1
+      - POST=0        # block create/start/stop/exec
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
 
 networks:
   proxy:
     external: true
+  socket:
+    internal: true
