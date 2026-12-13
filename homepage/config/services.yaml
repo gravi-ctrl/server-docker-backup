@@ -62,8 +62,7 @@
         widget:
             type: nextcloud
             url: http://nextcloud:80
-            username: {{HOMEPAGE_VAR_NEXTCLOUD_USER}}
-            password: {{HOMEPAGE_VAR_NEXTCLOUD_APP_PASS}}
+            key: {{HOMEPAGE_VAR_NEXTCLOUD_TOKEN}}
 
     - Paperless-ngx:
         icon: paperless-ngx.png
@@ -87,6 +86,7 @@
         widget:
             type: romm
             url: http://romm:8080
+            key: {{HOMEPAGE_VAR_ROMM_TOKEN}}
 
     - Jellyfin:
         icon: jellyfin.png
