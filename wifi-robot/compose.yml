@@ -1,7 +1,7 @@
 services:
   wifi-robot:
     container_name: wifi-robot
-    image: ghcr.io/gravi-ctrl/wifi-robot:latest@sha256:61a9ec567f90b40cd2acd32e2f497aa63fcf33e7d0514b19bf3ff9b9dc73062a
+    image: ghcr.io/gravi-ctrl/wifi-robot:latest@sha256:3184eec2cc3f4fd4563f01d0010f8e432c80c8d41a33cccd1ba6dd6c60aa90ad
     init: true
     restart: unless-stopped
     networks:
