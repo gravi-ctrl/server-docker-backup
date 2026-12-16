@@ -77,6 +77,10 @@
         icon: syncthing.png
         href: https://syncthing.wonder.lan
         description: Sync
+        widget:
+          type: syncthing
+          url: http://syncthing:8384/
+          key: {{HOMEPAGE_VAR_SYNCTHING_APIKEY}}
 
 - Media & Entertainment:
     - RomM:
