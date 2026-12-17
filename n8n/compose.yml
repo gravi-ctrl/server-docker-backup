@@ -21,7 +21,6 @@ services:
       - SONARR_API=${SON_API}
       - RADARR_API=${RAD_API}
       - QBIT_API_KEY=${QBIT_API_KEY}
-      - PIHOLE_APP_PASS=${PIHOLE_PASS}
       - N8N_ENV_ALLOWLIST=*
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       # Node.js SSL Trust Fix
