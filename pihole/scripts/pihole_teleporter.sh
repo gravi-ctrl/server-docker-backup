@@ -22,7 +22,7 @@ ETC_DIR="$STACK_DIR/etc-pihole"
 newest_zip() {
     local zips=("$ETC_DIR"/pi-hole_*_teleporter_*.zip)
     (( ${#zips[@]} )) || return 1
-    basename "$(printf '%s\n' "${zips[@]}" | sort | tail -n 1)"
+    basename -a "${zips[@]}" | sed 's/.*_teleporter_\(.*\)/\1 &/' | sort | tail -n 1 | cut -d' ' -f2-
 }
 
 # ── backup ────────────────────────────────────────────────────────────────────
@@ -47,8 +47,7 @@ do_backup() {
 
     # Prune inside the container (runs as root there): keep the newest $KEEP
     docker exec -w /etc/pihole "$CONTAINER" sh -c \
-        "ls -1 pi-hole_*_teleporter_*.zip | sort -r | tail -n +$((KEEP + 1)) | while read -r f; do rm -f \"\$f\"; done"
-
+        "ls -1 pi-hole_*_teleporter_*.zip | sed 's/.*_teleporter_\(.*\)/\1 &/' | sort -r | tail -n +$((KEEP + 1)) | cut -d' ' -f2- | while read -r f; do rm -f \"\$f\"; done"
     echo "✅ Teleporter snapshot: $zip (keeping newest $KEEP)"
 
     # Snapshot first, so a failing blocklist download can't cost us the zip
