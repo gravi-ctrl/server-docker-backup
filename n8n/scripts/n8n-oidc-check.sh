@@ -11,7 +11,18 @@
 #         PORT=5679               host port for the throwaway container
 #         KEEP=1                  leave the test container running for a manual login
 #         FORCE=1                 run even if the config uses Postgres (WARNING: touches the real DB)
-#         ENV_FILE=/opt/rabbit-hole/.env   optional central env (SERVER_IP, STACKS_DIR)
+#         ENV_FILE=/opt/rabbit-hole/.env   optional central env (only STACKS_DIR is used)
+#
+# Manual login test (KEEP=1):
+#   The test container always uses http://localhost:$PORT/auth/oidc/callback
+#   (Pocket ID only allows plain http redirect URIs for localhost).
+#   1. One-time: save that URL in the n8n client's callback URLs in Pocket ID.
+#      It can stay there permanently.
+#   2. On your BROWSER machine, open a tunnel and leave it running:
+#          ssh -L 5679:localhost:5679 <user>@<server>
+#   3. On the server run:  KEEP=1 ./n8n-oidc-check.sh <tag>
+#      then open http://localhost:5679 in incognito (not 127.0.0.1) and sign in.
+#   If you change PORT, change the -L port and the Pocket ID callback URL too.
 #
 # It never touches your real container or data dir: it runs the new image
 # against a COPY of n8n_data (which contains hooks.js).
@@ -58,7 +69,7 @@ set -u
 
 TAG=${1:?usage: $0 <n8n-image-tag>}
 
-# Optional: central env (only used for STACKS_DIR / SERVER_IP defaults)
+# Optional: central env (only used for the STACKS_DIR default)
 ENV_FILE=${ENV_FILE:-/opt/rabbit-hole/.env}
 [[ -f "$ENV_FILE" ]] && source "$ENV_FILE"
 
@@ -66,6 +77,9 @@ STACK=${STACK:-${STACKS_DIR:-/opt/stacks}/n8n}
 CONTAINER=${CONTAINER:-n8n}
 PORT=${PORT:-5679}
 IMAGE="n8nio/n8n:$TAG"
+# Pocket ID rejects http redirect URIs unless the host is localhost, so this is
+# hardcoded. Reach the test container through an SSH tunnel (see header).
+TEST_REDIRECT_URI="http://localhost:$PORT/auth/oidc/callback"
 NAME=n8n-oidc-test
 TMP=$(mktemp -d)
 ENVFILE=$(mktemp)
@@ -79,14 +93,8 @@ fail() { echo "  FAIL  $*"; FAILS=$((FAILS + 1)); }
 cleanup() {
   rm -f "$ENVFILE"
   if [ "${KEEP:-0}" = "1" ]; then
-    # Prefer the base of TEST_REDIRECT_URI, else SERVER_IP (from ENV_FILE), else localhost
-    if [ -n "${TEST_REDIRECT_URI:-}" ]; then
-      URL=${TEST_REDIRECT_URI%/auth/oidc/callback}
-    else
-      URL="http://${SERVER_IP:-localhost}:$PORT"
-    fi
     echo "KEEP=1: container '$NAME' left running on port $PORT (data copy: $TMP)"
-    echo "Log in at:   $URL"
+    echo "Log in at:   http://localhost:$PORT   (through your SSH tunnel)"
     echo "Remove with: docker rm -f $NAME && rm -rf $TMP"
   else
     docker rm -f "$NAME" >/dev/null 2>&1
@@ -121,7 +129,7 @@ else
   echo "  Compose-defined variables, networks and mounts will be MISSING. Set CONTAINER=<name>."
 fi
 
-[ -n "${TEST_REDIRECT_URI:-}" ] && EXTRA_ARGS+=(-e "OIDC_REDIRECT_URI=$TEST_REDIRECT_URI")
+EXTRA_ARGS+=(-e "OIDC_REDIRECT_URI=$TEST_REDIRECT_URI")
 
 # A Postgres-backed test container would run migrations against the REAL database.
 if grep -qE '^DB_TYPE=postgres' "$ENVFILE" && [ "${FORCE:-0}" != "1" ]; then
@@ -209,9 +217,13 @@ echo
 
 if [ "$FAILS" -eq 0 ]; then
   echo "ALL AUTOMATED CHECKS PASSED."
-  echo "Still do ONE real login through your IdP (re-run with KEEP=1 to keep the test container up):"
-  echo "e.g. KEEP=1 TEST_REDIRECT_URI=\"http://${SERVER_IP:-YOUR_SERVER_IP}:$PORT/auth/oidc/callback\" ./n8n-oidc-check.sh $TAG"
-  echo "these checks cannot exercise the callback, user lookup, or session cookie."
+  echo "Still do ONE real login through your IdP (these checks can't exercise the"
+  echo "callback, user lookup, or session cookie):"
+  echo "  1. One-time: make sure $TEST_REDIRECT_URI is saved in the n8n client's"
+  echo "     callback URLs in Pocket ID (it can stay there)."
+  echo "  2. On your BROWSER machine, leave a tunnel running:"
+  echo "       ssh -L $PORT:localhost:$PORT <user>@<server>"
+  echo "  3. Here: KEEP=1 ./n8n-oidc-check.sh $TAG, then open http://localhost:$PORT in incognito."
   exit 0
 else
   echo "$FAILS CHECK(S) FAILED: do not upgrade yet. See the 'IF A CHECK FAILS' guide at the top of this script."
