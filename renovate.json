@@ -151,6 +151,6 @@
   "timezone": "Africa/Cairo",
   "platformAutomerge": false,
   "automergeSchedule": [
-    "after 6am and before 11am"
+    "after 7am and before 11pm"
   ]
 }
