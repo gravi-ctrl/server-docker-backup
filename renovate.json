@@ -21,7 +21,7 @@
   },
   "internalChecksFilter": "strict",
   "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 10,
   "prHourlyLimit": 5,
   "vulnerabilityAlerts": {
     "enabled": true,
@@ -64,17 +64,26 @@
         "major-update",
         "review-carefully"
       ],
-      "automerge": false
+      "automerge": false,
+      "addLabels": [
+        "manual-merge"
+      ]
     },
     {
       "description": "qBittorrent: only plain X.Y.Z tags with a single-digit major, to skip odd legacy tags",
-      "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/qbittorrent"
+      ],
       "allowedVersions": "/^[1-9]\\.\\d+\\.\\d+$/"
     },
     {
       "description": "Hold major Postgres releases in the dashboard. Only pending approval",
-      "matchPackageNames": ["docker.io/library/postgres"],
-      "matchUpdateTypes": ["major"],
+      "matchPackageNames": [
+        "docker.io/library/postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
     },
     {
@@ -91,10 +100,7 @@
         "pinDigest",
         "patch"
       ],
-      "automerge": true,
-      "addLabels": [
-        "automerge"
-      ]
+      "automerge": true
     },
     {
       "description": "Single source of truth for services whose version bumps must never automerge: Nextcloud, databases and datastores, n8n, Pocket ID. Digest rebuilds of their fully pinned tags are allowed to automerge. Keep this rule AFTER the automerge rule, later rules win.",
@@ -134,7 +140,10 @@
         "minor",
         "major"
       ],
-      "automerge": false
+      "automerge": false,
+      "addLabels": [
+        "manual-merge"
+      ]
     },
     {
       "description": [
