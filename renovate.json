@@ -103,7 +103,7 @@
       "automerge": true
     },
     {
-      "description": "Single source of truth for services whose version bumps must never automerge: Nextcloud, databases and datastores, n8n, Pocket ID. Digest rebuilds of their fully pinned tags are allowed to automerge. Keep this rule AFTER the automerge rule, later rules win.",
+      "description": "Single source of truth for services whose version bumps must never automerge: Nextcloud, databases and datastores, n8n, Pocket ID, Pi-hole, Nginx Proxy Manager, Tinyauth. Digest rebuilds of their fully pinned tags are allowed to automerge. Keep this rule AFTER the automerge rule, later rules win.",
       "matchManagers": [
         "docker-compose",
         "dockerfile"
@@ -120,6 +120,8 @@
         "**/postgres",
         "**/pgvector",
         "mysql",
+        "**/paperless-ngx",
+        "**/jellyfin",
         "**/mysql",
         "mongo",
         "**/mongo",
@@ -133,7 +135,11 @@
         "uptime-kuma",
         "**/uptime-kuma",
         "romm",
-        "**/romm"
+        "**/romm",
+        "pihole",
+        "**/pihole",
+        "**/nginx-proxy-manager",
+        "**/tinyauth"
       ],
       "matchUpdateTypes": [
         "patch",
@@ -141,6 +147,24 @@
         "major"
       ],
       "automerge": false,
+      "addLabels": [
+        "manual-merge"
+      ]
+    },
+    {
+      "description": "Minor updates are never automerged, so they need a manual-merge ping. addLabels accumulates, so order does not matter.",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "addLabels": [
+        "manual-merge"
+      ]
+    },
+    {
+      "description": "GitHub Actions updates (including digest pins) are never automerged, so they need a manual-merge ping.",
+      "matchManagers": [
+        "github-actions"
+      ],
       "addLabels": [
         "manual-merge"
       ]
