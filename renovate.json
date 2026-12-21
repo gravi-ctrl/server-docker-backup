@@ -101,6 +101,12 @@
       "addLabels": ["manual-merge"]
     },
     {
+      "description": "Scrutiny runs privileged on a moving tag: never automerge, including digests.",
+      "matchPackageNames": ["ghcr.io/starosdev/scrutiny"],
+      "automerge": false,
+      "addLabels": ["manual-merge"]
+    },
+    {
       "description": [
         "BLOCKLIST for versions that failed gitops verification and were reverted.",
         "Put the image name in matchPackageNames and the bad tag(s) in the regex, e.g. \"!/^(?:1\\\\.2\\\\.3|1\\\\.2\\\\.4)$/\".",
