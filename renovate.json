@@ -4,186 +4,113 @@
     "config:best-practices",
     "local>gravi-ctrl/server-docker-backup//renovate-feed/n8n-stable"
   ],
-  "enabledManagers": [
-    "docker-compose",
-    "dockerfile",
-    "github-actions"
-  ],
-  "ignorePaths": [
-    "_archive/**"
-  ],
-  "labels": [
-    "renovate",
-    "dependencies"
-  ],
-  "dependencyDashboard": {
-    "enabled": true
-  },
+  "enabledManagers": ["docker-compose", "dockerfile", "github-actions"],
+  "ignorePaths": ["_archive/**"],
+  "labels": ["renovate", "dependencies"],
+  "dependencyDashboard": { "enabled": true },
   "internalChecksFilter": "strict",
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 10,
   "prHourlyLimit": 5,
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": [
-      "security"
-    ]
-  },
+  "vulnerabilityAlerts": { "enabled": true, "labels": ["security"] },
   "packageRules": [
     {
       "description": "Disable release-age requirement for Docker digest updates only.",
-      "matchManagers": [
-        "docker-compose",
-        "dockerfile"
-      ],
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchUpdateTypes": [
-        "digest",
-        "pinDigest"
-      ],
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
       "minimumReleaseAge": null
     },
     {
       "description": "One PR per stack, with the stack name in branch and title",
-      "matchManagers": [
-        "docker-compose",
-        "dockerfile"
-      ],
+      "matchManagers": ["docker-compose", "dockerfile"],
       "additionalBranchPrefix": "{{parentDir}}-",
       "commitMessagePrefix": "[{{parentDir}}]"
     },
     {
       "description": "Major updates require manual review and seven days.",
-      "matchUpdateTypes": [
-        "major"
-      ],
+      "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "7 days",
-      "labels": [
-        "major-update",
-        "review-carefully"
-      ],
+      "labels": ["major-update", "review-carefully"],
       "automerge": false,
-      "addLabels": [
-        "manual-merge"
-      ]
+      "addLabels": ["manual-merge"]
     },
     {
       "description": "qBittorrent: only plain X.Y.Z tags with a single-digit major, to skip odd legacy tags",
-      "matchPackageNames": [
-        "lscr.io/linuxserver/qbittorrent"
-      ],
+      "matchPackageNames": ["linuxserver/qbittorrent"],
       "allowedVersions": "/^[1-9]\\.\\d+\\.\\d+$/"
     },
     {
       "description": "Hold major Postgres releases in the dashboard. Only pending approval",
-      "matchPackageNames": [
-        "docker.io/library/postgres"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Auto-merge Docker digest and patch updates. Services that must stay manual are listed in the rule below, which overrides this one because it comes later.",
-      "matchManagers": [
-        "docker-compose",
-        "dockerfile"
-      ],
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchUpdateTypes": [
-        "digest",
-        "pinDigest",
-        "patch"
-      ],
+      "description": "Auto-merge Docker digest and patch updates. Later rules override this for manual services.",
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "pinDigest", "patch"],
       "automerge": true
     },
     {
-      "description": "Single source of truth for services whose version bumps must never automerge: Nextcloud, databases and datastores, n8n, Pocket ID, Pi-hole, Nginx Proxy Manager, Tinyauth. Digest rebuilds of their fully pinned tags are allowed to automerge. Keep this rule AFTER the automerge rule, later rules win.",
-      "matchManagers": [
-        "docker-compose",
-        "dockerfile"
-      ],
-      "matchDatasources": [
-        "docker"
-      ],
+      "description": "Single source of truth for services whose version bumps must never automerge. Digest rebuilds may. Keep AFTER the automerge rule.",
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchDatasources": ["docker"],
       "matchPackageNames": [
-        "nextcloud",
-        "**/nextcloud",
-        "mariadb",
-        "**/mariadb",
-        "postgres",
-        "**/postgres",
-        "**/pgvector",
-        "mysql",
-        "**/paperless-ngx",
-        "**/jellyfin",
-        "**/mysql",
-        "mongo",
-        "**/mongo",
-        "redis",
-        "**/redis",
-        "valkey",
-        "**/valkey",
+        "nextcloud", "**/nextcloud",
+        "mariadb", "**/mariadb",
+        "postgres", "**/postgres", "**/pgvector",
+        "mysql", "**/mysql",
+        "mongo", "**/mongo",
+        "redis", "**/redis",
+        "valkey", "**/valkey",
+        "**/paperless-ngx", "**/jellyfin",
         "n8nio/n8n",
-        "pocket-id",
-        "**/pocket-id",
-        "uptime-kuma",
-        "**/uptime-kuma",
-        "romm",
-        "**/romm",
-        "pihole",
-        "**/pihole",
-        "**/nginx-proxy-manager",
-        "**/tinyauth"
+        "pocket-id", "**/pocket-id",
+        "uptime-kuma", "**/uptime-kuma",
+        "romm", "**/romm",
+        "pihole", "**/pihole",
+        "**/nginx-proxy-manager", "**/tinyauth"
       ],
-      "matchUpdateTypes": [
-        "patch",
-        "minor",
-        "major"
-      ],
+      "matchUpdateTypes": ["patch", "minor", "major"],
       "automerge": false,
-      "addLabels": [
-        "manual-merge"
-      ]
+      "addLabels": ["manual-merge"]
     },
     {
-      "description": "Minor updates are never automerged, so they need a manual-merge ping. addLabels accumulates, so order does not matter.",
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "addLabels": [
-        "manual-merge"
-      ]
+      "description": "Minor updates are never automerged, so they need a manual-merge ping.",
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["manual-merge"]
     },
     {
-      "description": "GitHub Actions updates (including digest pins) are never automerged, so they need a manual-merge ping.",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "addLabels": [
-        "manual-merge"
-      ]
+      "description": "GitHub Actions updates are never automerged, so they need a manual-merge ping.",
+      "matchManagers": ["github-actions"],
+      "addLabels": ["manual-merge"]
+    },
+    {
+      "description": "ghcr.io and lscr.io provide no release date; don't hold them forever.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "lscr.io/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "No soak time on these registries, so patches are merged by hand.",
+      "matchPackageNames": ["ghcr.io/**", "lscr.io/**"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": false,
+      "addLabels": ["manual-merge"]
     },
     {
       "description": [
-        "BLOCKLIST for versions that failed gitops verification and were reverted. Without this, Renovate re-opens the PR for the same version after the revert and automerge would deploy it again.",
-        "To use: put the image name in matchPackageNames and the bad tag(s) in the regex, e.g. \"!/^(?:1\\\\.2\\\\.3|1\\\\.2\\\\.4)$/\" blocks 1.2.3 and 1.2.4. Dots are escaped as \\\\. inside JSON.",
-        "Remove the entry once a fixed version is out. The placeholder below matches nothing, so the rule is inert until filled."
+        "BLOCKLIST for versions that failed gitops verification and were reverted.",
+        "Put the image name in matchPackageNames and the bad tag(s) in the regex, e.g. \"!/^(?:1\\\\.2\\\\.3|1\\\\.2\\\\.4)$/\".",
+        "Remove the entry once a fixed version is out. The placeholder matches nothing."
       ],
-      "matchPackageNames": [
-        "REPLACE/with-image-name"
-      ],
+      "matchPackageNames": ["REPLACE/with-image-name"],
       "allowedVersions": "!/^(?:REPLACE-ME)$/"
     }
   ],
   "timezone": "Africa/Cairo",
   "platformAutomerge": false,
-  "automergeSchedule": [
-    "after 7am and before 11pm"
-  ]
+  "automergeSchedule": ["after 7am and before 11pm"]
 }
