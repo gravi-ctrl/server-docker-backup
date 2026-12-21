@@ -3,7 +3,7 @@ services:
     container_name: scrutiny
     labels:
       - "dash.description=S.M.A.R.T. drive health monitoring"
-    image: ghcr.io/starosdev/scrutiny:1.80.0-omnibus
+    image: ghcr.io/starosdev/scrutiny:1.81.0-omnibus@sha256:b9aa6b0c74eba00fc67ad59af0408d95ef61365afca10fd5b66955f5750bcfec
     cap_add:
       - SYS_RAWIO
     privileged: true
