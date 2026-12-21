@@ -36,11 +36,6 @@
       "addLabels": ["manual-merge"]
     },
     {
-      "description": "qBittorrent: only plain X.Y.Z tags with a single-digit major, to skip odd legacy tags",
-      "matchPackageNames": ["linuxserver/qbittorrent"],
-      "allowedVersions": "/^[1-9]\\.\\d+\\.\\d+$/"
-    },
-    {
       "description": "Hold major Postgres releases in the dashboard. Only pending approval",
       "matchPackageNames": ["docker.io/library/postgres"],
       "matchUpdateTypes": ["major"],
