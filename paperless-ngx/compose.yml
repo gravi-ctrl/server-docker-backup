@@ -36,7 +36,7 @@ services:
       start_period: 30s
 
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.4@sha256:9bc6e8248891bcfa6f52fffe8b81e4ea8cae75790c3ec1b9906961a7ba55c969
+    image: paperlessngx/paperless-ngx:3.3.4@sha256:9bc6e8248891bcfa6f52fffe8b81e4ea8cae75790c3ec1b9906961a7ba55c969
     container_name: paperless-ngx
     labels:
       - "dash.description=Document scanning and archival. Uses TG workflow through n8n"
