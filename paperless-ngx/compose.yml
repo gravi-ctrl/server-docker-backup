@@ -60,6 +60,7 @@ services:
       - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
       - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
       # Note: In n8n, the API is added like: Token <API> with a space between
+      - PAPERLESS_ALLOWED_HOSTS=paperless.wonder.lan,paperless-ngx,localhost
       - PAPERLESS_REDIS=redis://broker:6379
       - PAPERLESS_DBHOST=db
       - PAPERLESS_DBPASS=${POSTGRES_DBPASS}
