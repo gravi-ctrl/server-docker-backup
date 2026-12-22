@@ -42,7 +42,7 @@
     },
     {
       "description": "Hold major Postgres releases in the dashboard. Only pending approval",
-      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchPackageNames": ["postgres", "**/postgres", "**/pgvector"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
     },
