@@ -30,6 +30,8 @@ Details for each are on the [live dashboard](https://gravi-ctrl.github.io/server
   updates, except where rollback is unsafe, such as database migrations.
 - Secrets are not in git. Each `.env` is covered by the encrypted backup.
 
+The deploy and restore scripts live in [homelab-blueprint](https://github.com/gravi-ctrl/homelab-blueprint).
+
 More: [deploys](https://github.com/gravi-ctrl/homelab-blueprint/blob/main/docs/deploys.md) ·
 [CI and Renovate](https://github.com/gravi-ctrl/homelab-blueprint/blob/main/docs/repos-and-ci.md) ·
 [restoring](https://github.com/gravi-ctrl/homelab-blueprint/blob/main/docs/recovery.md)
