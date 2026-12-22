@@ -70,7 +70,7 @@ services:
 
   # --- NGROK TUNNEL ---
   ngrok:
-    image: ngrok/ngrok:3.39.16-debian@sha256:f4aecc0b87f9c830930268d0f607aa27866a7a486da99b35d7bf3ffd72c9636e
+    image: ngrok/ngrok:3.39.17-debian@sha256:4df1fd68f6dfbcea2e43febba850269c308ae5cae6bc4f64486d17e818e39bb9
     container_name: ngrok
     restart: unless-stopped
     networks:
