@@ -9,9 +9,15 @@ permissions: {}
 jobs:
   notify:
     if: github.event.label.name == 'manual-merge'
+    concurrency:
+      group: notify-manual-merge-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Wait for duplicate events
+        run: sleep 30
+
       - name: Send Telegram message
         env:
           TOKEN: ${{ secrets.TELEGRAM_GIT_DANTE_BOT_TOKEN }}
