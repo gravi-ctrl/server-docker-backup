@@ -71,7 +71,6 @@ services:
       - PAPERLESS_TASK_WORKERS=1
       - PAPERLESS_THREADS_PER_WORKER=1
       - PAPERLESS_OCR_LANGUAGE=ara+eng
-      - PAPERLESS_OCR_LANGUAGES=ara eng
       - PAPERLESS_URL=https://paperless.wonder.lan
       - PAPERLESS_FILENAME_FORMAT={{ tag_list }}/{{ created_year }}/{{ created
         }}-{{ title }}
