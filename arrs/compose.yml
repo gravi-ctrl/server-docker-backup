@@ -1,6 +1,7 @@
 services:
   prowlarr:
     image: linuxserver/prowlarr:3.2.1@sha256:e89b1e7cabe90c1764742170febaaf01bb8feb2e59c1bbcdb76a3db20fd33c3f
+    init: false
     container_name: prowlarr
     labels:
       - "dash.description=Indexer manager — feeds Sonarr, Radarr, and Bazarr"
@@ -17,6 +18,7 @@ services:
 
   radarr:
     image: linuxserver/radarr:7.0.3@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+    init: false
     container_name: radarr
     labels:
       - "dash.description=Movie automation — monitors, downloads, and organises films"
@@ -33,6 +35,7 @@ services:
 
   sonarr:
     image: linuxserver/sonarr:4.0.20@sha256:cc6192b35a9e29b784f7ea5f5d0aed048efbecc31289283c502814c51cb56ec7
+    init: false
     container_name: sonarr
     labels:
       - "dash.description=TV show automation — monitors, downloads, and organises episodes"
@@ -49,6 +52,7 @@ services:
 
   bazarr:
     image: linuxserver/bazarr:1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
+    init: false
     container_name: bazarr
     labels:
       - "dash.description=Subtitle automation for Sonarr and Radarr"

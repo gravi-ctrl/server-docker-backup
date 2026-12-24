@@ -1,6 +1,7 @@
 services:
   qbittorrent:
     image: linuxserver/qbittorrent:5.3.1@sha256:af8cc154ff9011302b023e3e9b62366e6c5abaadacb9cbb18b8c346a2802835e
+    init: false
     labels:
       - "dash.description=Torrent client"
     container_name: qbittorrent
