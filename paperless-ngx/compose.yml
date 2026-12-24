@@ -37,6 +37,7 @@ services:
 
   webserver:
     image: paperlessngx/paperless-ngx:3.6.2@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628
+    init: false
     container_name: paperless-ngx
     labels:
       - "dash.description=Document scanning and archival. Uses TG workflow through n8n"
