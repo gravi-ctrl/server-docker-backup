@@ -4,6 +4,7 @@ services:
     labels:
       - "dash.description=S.M.A.R.T. drive health monitoring"
     image: ghcr.io/starosdev/scrutiny:1.82.0-omnibus@sha256:d22b79417a1f0bcbee8cc291c5e58ed2381e2407753d66ca7d46ed47339ab739
+    init: false
     cap_add:
       - SYS_RAWIO
     privileged: true
