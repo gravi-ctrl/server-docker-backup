@@ -9,7 +9,9 @@ services:
       - ./data:/data
     environment:
       - DOMAIN=https://vaultwarden.wonder.lan
-      - SIGNUPS_ALLOWED=true    # switching to false after creating the needed accounts and restart
+      - SIGNUPS_ALLOWED=true    # switch to false after creating the needed accounts and restart
+      # create with: docker exec -it vaultwarden /vaultwarden hash
+      # access the admin page at /admin - once done with it, just remove it from the compose file
       - ADMIN_TOKEN=${ADMIN_TOKEN}
 
 networks:
