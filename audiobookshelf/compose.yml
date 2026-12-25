@@ -1,6 +1,6 @@
 services:
   audiobookshelf:
-    image: advplyr/audiobookshelf:3.0.0@sha256:52474959ea4a6380a124d83ed21bd1224e835b5967f26646412b29cf5c11d447
+    image: advplyr/audiobookshelf:3.0.0@sha256:fa87af8f53744247b52ccefbfa7a99e825eb561acad2012e41fe562387db97ef
     container_name: audiobookshelf
     user: "1000:1000"
     labels:
