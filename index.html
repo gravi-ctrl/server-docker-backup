@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-27 02:28 EET</span>
+      <span>Generated 2026-12-27 15:17 EET</span>
     </div>
   </div>
 
@@ -669,9 +669,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "env_vars": [],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "tecnativa/docker-socket-proxy:3.4@sha256:c515059ceacd2c91caae8c89476d2bdd16d5380cd87fd408dabc11a1ba106c78",
+        "image": "tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2",
         "image_pinned": true,
-        "image_tag": "c515059ceacd2c91caae8c89476d2bdd16d5380cd87fd408dabc11a1ba106c78",
+        "image_tag": "4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -979,17 +979,11 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "EXECUTIONS_DATA_SAVE_ON_ERROR",
           "EXECUTIONS_DATA_SAVE_ON_PROGRESS",
           "EXECUTIONS_DATA_SAVE_ON_SUCCESS",
-          "EXTERNAL_FRONTEND_HOOKS_URLS",
-          "EXTERNAL_HOOK_FILES",
           "GENERIC_TIMEZONE",
-          "HOST_CERT_PATH",
           "MY_2ND_BOT_TOKEN",
           "MY_BOT_TOKEN",
           "MY_TELEGRAM_CHAT_ID",
-          "N8N_ADDITIONAL_NON_UI_ROUTES",
           "N8N_BLOCK_ENV_ACCESS_IN_NODE",
-          "N8N_CLIENT_ID",
-          "N8N_CLIENT_SECRET",
           "N8N_DIAGNOSTICS_ENABLED",
           "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS",
           "N8N_ENV_ALLOWLIST",
@@ -999,11 +993,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "N8N_VERSION_NOTIFICATIONS_ENABLED",
           "NGROK_DOMAIN",
           "NODES_EXCLUDE",
-          "NODE_EXTRA_CA_CERTS",
-          "OIDC_CLIENT_ID",
-          "OIDC_CLIENT_SECRET",
-          "OIDC_ISSUER_URL",
-          "OIDC_REDIRECT_URI",
           "QBIT_API_KEY",
           "RADARR_API",
           "RAD_API",
@@ -1055,31 +1044,13 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
             "default": "''",
             "is_secret": true,
             "key": "QBIT_API_KEY"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "N8N_CLIENT_ID"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "N8N_CLIENT_SECRET"
-          },
-          {
-            "comment": "",
-            "default": "'/opt/certs/rootCA.pem'",
-            "is_secret": false,
-            "key": "HOST_CERT_PATH"
           }
         ],
         "explicit_container_name": true,
         "has_healthcheck": true,
-        "image": "n8nio/n8n:3.7.5@sha256:ffdb8e7579dc895a636f2454beddc52d2fdb96877b5469f89bc5d0d95b955f67",
+        "image": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
         "image_pinned": true,
-        "image_tag": "ffdb8e7579dc895a636f2454beddc52d2fdb96877b5469f89bc5d0d95b955f67",
+        "image_tag": "159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -1105,7 +1076,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "uses_env_file": false,
         "volumes": [
           "./n8n_data:/home/node/.n8n",
-          "${HOST_CERT_PATH}:/etc/ssl/certs/homeserver-ca.pem:ro",
           "/data/assets/downloads:/downloads:rw",
           "/data/assets/downloads/watch:/watch-folder:rw"
         ]
@@ -2049,9 +2019,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "ghcr.io/starosdev/scrutiny:2.1.0-omnibus@sha256:7199d991072ef02d31f3cc409b420e0afc03093a6e70d5b10f6b45617f49b36a",
+        "image": "ghcr.io/starosdev/scrutiny:2.2.0-omnibus@sha256:cb69ea32615567e13dde0f2a279876be18f11f540cc7d2999b29aab37078c1e5",
         "image_pinned": true,
-        "image_tag": "7199d991072ef02d31f3cc409b420e0afc03093a6e70d5b10f6b45617f49b36a",
+        "image_tag": "cb69ea32615567e13dde0f2a279876be18f11f540cc7d2999b29aab37078c1e5",
         "is_host_network": false,
         "is_privileged": true,
         "is_special_network": false,
@@ -2281,9 +2251,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "env_vars": [],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "tecnativa/docker-socket-proxy:3.4@sha256:c515059ceacd2c91caae8c89476d2bdd16d5380cd87fd408dabc11a1ba106c78",
+        "image": "tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2",
         "image_pinned": true,
-        "image_tag": "c515059ceacd2c91caae8c89476d2bdd16d5380cd87fd408dabc11a1ba106c78",
+        "image_tag": "4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
