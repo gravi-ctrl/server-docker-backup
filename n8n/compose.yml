@@ -23,16 +23,6 @@ services:
       - QBIT_API_KEY=${QBIT_API_KEY}
       - N8N_ENV_ALLOWLIST=*
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
-      # Node.js SSL Trust Fix
-      - NODE_EXTRA_CA_CERTS=/etc/ssl/certs/homeserver-ca.pem
-      # OIDC Integration Variables (n8n-oidc)
-      - EXTERNAL_HOOK_FILES=/home/node/.n8n/hooks.js
-      - OIDC_ISSUER_URL=https://pocket.wonder.lan
-      - OIDC_CLIENT_ID=${N8N_CLIENT_ID}
-      - OIDC_CLIENT_SECRET=${N8N_CLIENT_SECRET}
-      - OIDC_REDIRECT_URI=https://n8n.wonder.lan/auth/oidc/callback
-      - N8N_ADDITIONAL_NON_UI_ROUTES=auth
-      - EXTERNAL_FRONTEND_HOOKS_URLS=/assets/oidc-frontend-hook.js
       # --- PRIVACY & LOGS ---
       - N8N_DIAGNOSTICS_ENABLED=false
       - N8N_PERSONALIZATION_ENABLED=false
@@ -54,7 +44,6 @@ services:
       - N8N_RUNNERS_ENABLED=true
     volumes:
       - ./n8n_data:/home/node/.n8n
-      - ${HOST_CERT_PATH}:/etc/ssl/certs/homeserver-ca.pem:ro
       - /data/assets/downloads:/downloads:rw
       - /data/assets/downloads/watch:/watch-folder:rw
     healthcheck:
