@@ -58,6 +58,7 @@
       "matchManagers": ["docker-compose", "dockerfile"],
       "matchDatasources": ["docker"],
       "matchPackageNames": [
+        "getarcaneapp/manager", "**/getarcaneapp/manager",
         "nextcloud", "**/nextcloud",
         "mariadb", "**/mariadb",
         "postgres", "**/postgres", "**/pgvector",
