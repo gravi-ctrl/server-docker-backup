@@ -39,9 +39,9 @@
         description: Resource Monitor
 
 - Admin:
-    - Dockge:
-        icon: dockge.png
-        href: https://dockge.wonder.lan
+    - Arcane:
+        icon: arcane.png
+        href: https://arcane.wonder.lan
         description: Container Manager
 
     - n8n:
