@@ -1,0 +1,35 @@
+services:
+  arcane:
+    image: getarcaneapp/manager:v3.5.1@sha256:94f04120be27ade4df7897c34aa90f125b8330956c0a3d415140fe49bf971131
+    container_name: arcane
+    labels:
+      - "dash.description=Docker management UI"
+    restart: unless-stopped
+    ports:
+      # To access the stack via IP
+      - "192.168.1.109:3552:3552"
+      - "127.0.0.1:3552:3552"
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - /opt/stacks:/opt/stacks
+    environment:
+      - ARCANE_APP_URL=http://192.168.1.109:3552
+      - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY}
+      - ARCANE_PROJECTS_DIRECTORY=/opt/stacks
+      - ARCANE_ANALYTICS_ENABLED=false
+      - PUID=1000
+      - PGID=1000
+    cgroup: host
+    healthcheck:
+      test: ["CMD", "./arcane", "health", "--timeout", "2s"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+networks:
+  proxy:
+    external: true
