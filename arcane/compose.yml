@@ -15,8 +15,19 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./data:/app/data
       - /opt/stacks:/opt/stacks
+      - ${HOST_CERT_PATH}:/etc/arcane/homeserver-ca.crt:ro
     environment:
-      - ARCANE_APP_URL=http://192.168.1.109:3552
+      # OIDC environment
+      - ARCANE_OIDC_ENABLED=true
+      - ARCANE_APP_URL=https://arcane.wonder.lan
+      - ARCANE_OIDC_CLIENT_ID=${ARCANE_OIDC_CLIENT_ID}
+      - ARCANE_OIDC_CLIENT_SECRET=${ARCANE_OIDC_CLIENT_SECRET}
+      - ARCANE_OIDC_ISSUER_URL=https://pocket.wonder.lan
+      - ARCANE_OIDC_SCOPES=openid email profile groups
+      - ARCANE_OIDC_GROUPS_CLAIM=groups
+      - ARCANE_OIDC_MERGE_ACCOUNTS=true
+      - SSL_CERT_FILE=/etc/arcane/homeserver-ca.crt
+      #
       - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY}
       - ARCANE_PROJECTS_DIRECTORY=/opt/stacks
       - ARCANE_ANALYTICS_ENABLED=false
