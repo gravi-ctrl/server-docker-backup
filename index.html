@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-30 05:33 EET</span>
+      <span>Generated 2026-12-30 16:52 EET</span>
     </div>
   </div>
 
@@ -250,9 +250,18 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "ARCANE_ANALYTICS_ENABLED",
           "ARCANE_APP_URL",
           "ARCANE_ENCRYPTION_KEY",
+          "ARCANE_OIDC_CLIENT_ID",
+          "ARCANE_OIDC_CLIENT_SECRET",
+          "ARCANE_OIDC_ENABLED",
+          "ARCANE_OIDC_GROUPS_CLAIM",
+          "ARCANE_OIDC_ISSUER_URL",
+          "ARCANE_OIDC_MERGE_ACCOUNTS",
+          "ARCANE_OIDC_SCOPES",
           "ARCANE_PROJECTS_DIRECTORY",
+          "HOST_CERT_PATH",
           "PGID",
-          "PUID"
+          "PUID",
+          "SSL_CERT_FILE"
         ],
         "env_vars": [
           {
@@ -260,6 +269,24 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
             "default": "''",
             "is_secret": true,
             "key": "ARCANE_ENCRYPTION_KEY"
+          },
+          {
+            "comment": "",
+            "default": "''",
+            "is_secret": true,
+            "key": "ARCANE_OIDC_CLIENT_ID"
+          },
+          {
+            "comment": "",
+            "default": "''",
+            "is_secret": true,
+            "key": "ARCANE_OIDC_CLIENT_SECRET"
+          },
+          {
+            "comment": "",
+            "default": "'/opt/certs/rootCA.pem'",
+            "is_secret": false,
+            "key": "HOST_CERT_PATH"
           }
         ],
         "explicit_container_name": true,
@@ -296,7 +323,8 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "volumes": [
           "/var/run/docker.sock:/var/run/docker.sock",
           "./data:/app/data",
-          "/opt/stacks:/opt/stacks"
+          "/opt/stacks:/opt/stacks",
+          "${HOST_CERT_PATH}:/etc/arcane/homeserver-ca.crt:ro"
         ]
       }
     ]
