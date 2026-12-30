@@ -25,7 +25,7 @@ services:
       - ARCANE_OIDC_ISSUER_URL=https://pocket.wonder.lan
       - ARCANE_OIDC_SCOPES=openid email profile groups
       - ARCANE_OIDC_GROUPS_CLAIM=groups
-      - ARCANE_OIDC_MERGE_ACCOUNTS=true
+      - ARCANE_OIDC_MERGE_ACCOUNTS=false
       - SSL_CERT_FILE=/etc/arcane/homeserver-ca.crt
       #
       - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY}
