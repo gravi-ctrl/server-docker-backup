@@ -1,6 +1,15 @@
+x-arr-healthcheck: &arr-healthcheck
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${HEALTH_PORT}$${HEALTH_PATH:-/health} || exit 1"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 60s
+
 services:
   prowlarr:
     image: linuxserver/prowlarr:3.2.1@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae
+    <<: *arr-healthcheck
     init: false
     container_name: prowlarr
     labels:
@@ -9,6 +18,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Cairo
+      - HEALTH_PORT=9696
     volumes:
       - ./config/prowlarr:/config
     networks:
@@ -18,6 +28,7 @@ services:
 
   radarr:
     image: linuxserver/radarr:7.1.2@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
+    <<: *arr-healthcheck
     init: false
     container_name: radarr
     labels:
@@ -26,6 +37,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Cairo
+      - HEALTH_PORT=7878
     volumes:
       - ./config/radarr:/config
       - /data/assets:/data
@@ -35,6 +47,7 @@ services:
 
   sonarr:
     image: linuxserver/sonarr:4.0.20@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
+    <<: *arr-healthcheck
     init: false
     container_name: sonarr
     labels:
@@ -43,6 +56,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Cairo
+      - HEALTH_PORT=8989
     volumes:
       - ./config/sonarr:/config
       - /data/assets:/data
@@ -52,6 +66,7 @@ services:
 
   bazarr:
     image: linuxserver/bazarr:1.6.3@sha256:492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9
+    <<: *arr-healthcheck
     init: false
     container_name: bazarr
     labels:
@@ -60,6 +75,8 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Cairo
+      - HEALTH_PORT=6767
+      - HEALTH_PATH=/api/system/ping
     volumes:
       - ./config/bazarr:/config
       - /data/assets:/data
