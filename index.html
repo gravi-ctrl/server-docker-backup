@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-30 05:00 EET</span>
+      <span>Generated 2026-12-30 05:33 EET</span>
     </div>
   </div>
 
@@ -235,6 +235,72 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   <div class="no-match" id="no-match">No stacks match your filter.</div>
 </div>
 <script id="dashboard-data" type="application/json">[
+  {
+    "env_vars": [],
+    "parse_error": null,
+    "path": "arcane/compose.yml",
+    "services": [
+      {
+        "app_url_hint": null,
+        "cap_add": [],
+        "container_name": "arcane",
+        "depends_on": [],
+        "description": "Docker management UI",
+        "env_keys": [
+          "ARCANE_ANALYTICS_ENABLED",
+          "ARCANE_APP_URL",
+          "ARCANE_ENCRYPTION_KEY",
+          "ARCANE_PROJECTS_DIRECTORY",
+          "PGID",
+          "PUID"
+        ],
+        "env_vars": [
+          {
+            "comment": "",
+            "default": "''",
+            "is_secret": true,
+            "key": "ARCANE_ENCRYPTION_KEY"
+          }
+        ],
+        "explicit_container_name": true,
+        "has_healthcheck": true,
+        "image": "getarcaneapp/manager:v3.5.1@sha256:94f04120be27ade4df7897c34aa90f125b8330956c0a3d415140fe49bf971131",
+        "image_pinned": true,
+        "image_tag": "94f04120be27ade4df7897c34aa90f125b8330956c0a3d415140fe49bf971131",
+        "is_host_network": false,
+        "is_privileged": false,
+        "is_special_network": false,
+        "name": "arcane",
+        "network_mode": "",
+        "network_type": "proxy-only",
+        "networks": [
+          "proxy"
+        ],
+        "notes": "",
+        "npm_details": [
+          {
+            "forward_host": "arcane",
+            "forward_port": "3552",
+            "url": "https://arcane.wonder.lan"
+          }
+        ],
+        "npm_urls": [
+          "https://arcane.wonder.lan"
+        ],
+        "ports": [
+          "192.168.1.109:3552:3552",
+          "127.0.0.1:3552:3552"
+        ],
+        "restart": "unless-stopped",
+        "uses_env_file": false,
+        "volumes": [
+          "/var/run/docker.sock:/var/run/docker.sock",
+          "./data:/app/data",
+          "/opt/stacks:/opt/stacks"
+        ]
+      }
+    ]
+  },
   {
     "env_vars": [],
     "parse_error": null,
@@ -389,9 +455,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "env_vars": [],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "linuxserver/bazarr:1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa",
+        "image": "linuxserver/bazarr:1.6.3@sha256:492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9",
         "image_pinned": true,
-        "image_tag": "80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa",
+        "image_tag": "492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -548,60 +614,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "/data/assets/Media/Books:/audiobooks:rw",
           "/data/assets/Media/Podcasts:/podcasts:rw",
           "${HOST_CERT_PATH}:/etc/ssl/certs/homeserver-ca.pem:ro"
-        ]
-      }
-    ]
-  },
-  {
-    "env_vars": [],
-    "parse_error": null,
-    "path": "dockge/compose.yml",
-    "services": [
-      {
-        "app_url_hint": null,
-        "cap_add": [],
-        "container_name": "dockge",
-        "depends_on": [],
-        "description": "Docker Compose stack manager UI",
-        "env_keys": [
-          "DOCKGE_STACKS_DIR"
-        ],
-        "env_vars": [],
-        "explicit_container_name": true,
-        "has_healthcheck": false,
-        "image": "louislam/dockge:1.5.0@sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf",
-        "image_pinned": true,
-        "image_tag": "335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf",
-        "is_host_network": false,
-        "is_privileged": false,
-        "is_special_network": false,
-        "name": "dockge",
-        "network_mode": "",
-        "network_type": "proxy-only",
-        "networks": [
-          "proxy"
-        ],
-        "notes": "First stack to bring up on a fresh restore",
-        "npm_details": [
-          {
-            "forward_host": "dockge",
-            "forward_port": "5001",
-            "url": "https://dockge.wonder.lan"
-          }
-        ],
-        "npm_urls": [
-          "https://dockge.wonder.lan"
-        ],
-        "ports": [
-          "192.168.1.109:5001:5001",
-          "127.0.0.1:5001:5001"
-        ],
-        "restart": "unless-stopped",
-        "uses_env_file": false,
-        "volumes": [
-          "/var/run/docker.sock:/var/run/docker.sock",
-          "./data:/app/data",
-          "/opt/stacks:/opt/stacks"
         ]
       }
     ]
