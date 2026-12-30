@@ -1,7 +1,7 @@
 on_http_request:
-  - name: Only allow n8n webhooks
+  - name: Only allow n8n webhooks and health check
     expressions:
-      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/'))"
+      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/') || req.url.path == '/healthz')"
     actions:
       - type: deny
         config:
