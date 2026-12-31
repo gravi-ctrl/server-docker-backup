@@ -14,15 +14,8 @@ services:
       - WEBHOOK_URL=https://${NGROK_DOMAIN}
       - GENERIC_TIMEZONE=Africa/Cairo
       # --- SECRETS ---
-      # Variables can be added in a workflow like: {{ $env.MY_BOT_TOKEN }}, and choose 'Expression' instead of 'Fixed'
-      - MY_BOT_TOKEN=${TELEGRAM_DANTE_TOKEN}
-      - MY_2ND_BOT_TOKEN=${TELEGRAM_VERGIL_TOKEN}
-      - CHAT_ID=${MY_TELEGRAM_CHAT_ID}
-      - SONARR_API=${SON_API}
-      - RADARR_API=${RAD_API}
-      - QBIT_API_KEY=${QBIT_API_KEY}
-      - N8N_ENV_ALLOWLIST=*
-      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Secrets live in n8n credentials, chat ID in the "config" data table
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=true  # If variables to be used, switch this to false
       # --- PRIVACY & LOGS ---
       - N8N_DIAGNOSTICS_ENABLED=false
       - N8N_PERSONALIZATION_ENABLED=false
