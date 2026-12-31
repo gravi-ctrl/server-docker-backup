@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# @DESCRIPTION: Exports all n8n workflows to named JSON files, scans them for secrets, then commits and pushes changes to a private Git repo
+
 set -euo pipefail
 repo=/opt/n8n-workflows
 tmp=$(mktemp -d)
