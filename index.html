@@ -215,7 +215,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
       <span class="meta-sep">·</span>
       <span>branch <strong>main</strong></span>
       <span class="meta-sep">·</span>
-      <span>Generated 2026-12-30 22:26 EET</span>
+      <span>Generated 2026-12-31 03:46 EET</span>
     </div>
   </div>
 
@@ -341,13 +341,15 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "depends_on": [],
         "description": "Indexer manager — feeds Sonarr, Radarr, and Bazarr",
         "env_keys": [
+          "HEALTH_PATH:-/health",
+          "HEALTH_PORT",
           "PGID",
           "PUID",
           "TZ"
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/prowlarr:3.2.1@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae",
         "image_pinned": true,
         "image_tag": "1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae",
@@ -386,13 +388,15 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "depends_on": [],
         "description": "Movie automation — monitors, downloads, and organises films",
         "env_keys": [
+          "HEALTH_PATH:-/health",
+          "HEALTH_PORT",
           "PGID",
           "PUID",
           "TZ"
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/radarr:7.1.2@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a",
         "image_pinned": true,
         "image_tag": "19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a",
@@ -431,13 +435,15 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "depends_on": [],
         "description": "TV show automation — monitors, downloads, and organises episodes",
         "env_keys": [
+          "HEALTH_PATH:-/health",
+          "HEALTH_PORT",
           "PGID",
           "PUID",
           "TZ"
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/sonarr:4.0.20@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293",
         "image_pinned": true,
         "image_tag": "d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293",
@@ -476,13 +482,16 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "depends_on": [],
         "description": "Subtitle automation for Sonarr and Radarr",
         "env_keys": [
+          "HEALTH_PATH",
+          "HEALTH_PATH:-/health",
+          "HEALTH_PORT",
           "PGID",
           "PUID",
           "TZ"
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/bazarr:1.6.3@sha256:492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9",
         "image_pinned": true,
         "image_tag": "492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9",
@@ -965,7 +974,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/jellyfin:10.11.11@sha256:438e44330078e6b1a810fdec9dc0f4773e6595edb137c5eb4417a516da4c7f0e",
         "image_pinned": true,
         "image_tag": "438e44330078e6b1a810fdec9dc0f4773e6595edb137c5eb4417a516da4c7f0e",
@@ -1011,7 +1020,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         "depends_on": [],
         "description": "Workflow automation",
         "env_keys": [
-          "CHAT_ID",
           "DB_SQLITE_POOL_SIZE",
           "EXECUTIONS_DATA_MAX_AGE",
           "EXECUTIONS_DATA_PRUNE",
@@ -1020,26 +1028,15 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
           "EXECUTIONS_DATA_SAVE_ON_PROGRESS",
           "EXECUTIONS_DATA_SAVE_ON_SUCCESS",
           "GENERIC_TIMEZONE",
-          "MY_2ND_BOT_TOKEN",
-          "MY_BOT_TOKEN",
-          "MY_TELEGRAM_CHAT_ID",
           "N8N_BLOCK_ENV_ACCESS_IN_NODE",
           "N8N_DIAGNOSTICS_ENABLED",
           "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS",
-          "N8N_ENV_ALLOWLIST",
           "N8N_PERSONALIZATION_ENABLED",
           "N8N_RUNNERS_ENABLED",
           "N8N_SECURE_COOKIE",
           "N8N_VERSION_NOTIFICATIONS_ENABLED",
           "NGROK_DOMAIN",
           "NODES_EXCLUDE",
-          "QBIT_API_KEY",
-          "RADARR_API",
-          "RAD_API",
-          "SONARR_API",
-          "SON_API",
-          "TELEGRAM_DANTE_TOKEN",
-          "TELEGRAM_VERGIL_TOKEN",
           "WEBHOOK_URL"
         ],
         "env_vars": [
@@ -1048,42 +1045,6 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
             "default": "''",
             "is_secret": false,
             "key": "NGROK_DOMAIN"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "TELEGRAM_DANTE_TOKEN"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "TELEGRAM_VERGIL_TOKEN"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "MY_TELEGRAM_CHAT_ID"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "SON_API"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "RAD_API"
-          },
-          {
-            "comment": "",
-            "default": "''",
-            "is_secret": true,
-            "key": "QBIT_API_KEY"
           }
         ],
         "explicit_container_name": true,
@@ -1734,9 +1695,9 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "explicit_container_name": true,
         "has_healthcheck": false,
-        "image": "pocketid/pocket-id:v3.4.0@sha256:a8ea109244b62dec1384f70715ba6a9b1a3a155f86c6bcf8792a08915f85611d",
+        "image": "pocketid/pocket-id:v3.5.0@sha256:020da8d8b8c851c068fde0aa57940dd4cf85570d0970288fe6b838870b54b72b",
         "image_pinned": true,
-        "image_tag": "a8ea109244b62dec1384f70715ba6a9b1a3a155f86c6bcf8792a08915f85611d",
+        "image_tag": "020da8d8b8c851c068fde0aa57940dd4cf85570d0970288fe6b838870b54b72b",
         "is_host_network": false,
         "is_privileged": false,
         "is_special_network": false,
@@ -1787,7 +1748,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
         ],
         "env_vars": [],
         "explicit_container_name": true,
-        "has_healthcheck": false,
+        "has_healthcheck": true,
         "image": "linuxserver/qbittorrent:5.3.2@sha256:5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7",
         "image_pinned": true,
         "image_tag": "5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7",
