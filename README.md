@@ -17,7 +17,7 @@ automatically after merging.
 | Files and documents | Nextcloud, Syncthing, Paperless-ngx |
 | Media and downloads | Jellyfin, Audiobookshelf, RomM, *arr apps, qBittorrent, JDownloader |
 | Automation | n8n, wifi-robot (my own image for toggling guest Wi-Fi) |
-| Monitoring and management | Uptime Kuma, Scrutiny, Glances, Dockge, Homepage |
+| Monitoring and management | Uptime Kuma, Scrutiny, Glances, Arcane, Homepage |
 
 Details for each are on the [live dashboard](https://gravi-ctrl.github.io/server-docker-backup/).
 
