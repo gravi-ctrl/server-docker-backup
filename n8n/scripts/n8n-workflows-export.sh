@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # @DESCRIPTION: Exports all n8n workflows to named JSON files, scans them for secrets, then commits and pushes changes to a private Git repo
 
+# first time setup:
+# sudo install -d -o "$USER" -g "$(id -gn)" -m 700 /opt/n8n-workflows
+# git clone <your-repo-url> /opt/n8n-workflows
+
 set -euo pipefail
 repo=/opt/n8n-workflows
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+
+[[ -d $repo/.git && -w $repo ]] || { echo "error: $repo must be a git clone writable by $(id -un)" >&2; exit 1; }
 
 docker exec n8n rm -rf /tmp/wf
 docker exec n8n n8n export:workflow --backup --output=/tmp/wf/
