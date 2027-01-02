@@ -1,6 +1,6 @@
 services:
   n8n:
-    image: n8nio/n8n:3.7.7@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+    image: n8nio/n8n:3.7.8@sha256:17c429f174cac6406a9a6167323bbe1e27716df09cab6e170cfba20384d2ebce
     container_name: n8n
     labels:
       - "dash.description=Workflow automation"
